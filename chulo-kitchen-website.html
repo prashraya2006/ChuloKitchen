@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chulo Kitchen – hot food, ordered online</title>
+<meta name="claude:search" content="Chulo Kitchen is an online food ordering website for a Nepali kitchen. Visitors browse and search a menu, add dishes to a cart, place an order and track it. An admin area manages menu items and orders. Similar to a small food delivery app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1d1f1c;--mute:#6c706a;--line:#e8e4db;--red:#c8392b;--redtx:#fff;--leaf:#2c6a4d;--leafbg:#e3f0e8;--warn:#fff1d6;--warntx:#7a4b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151715;--card:#1f221f;--ink:#f2f0ea;--mute:#a3a79f;--line:#32362f;--red:#e0584a;--redtx:#1a0a08;--leaf:#7fcaa0;--leafbg:#1f3329;--warn:#3a2e12;--warntx:#f1c978}}
+:root[data-theme="dark"]{--bg:#151715;--card:#1f221f;--ink:#f2f0ea;--mute:#a3a79f;--line:#32362f;--red:#e0584a;--redtx:#1a0a08;--leaf:#7fcaa0;--leafbg:#1f3329;--warn:#3a2e12;--warntx:#f1c978}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.brand{font-weight:800;font-size:21px;margin-right:auto;cursor:pointer;background:none;border:0;color:var(--ink)}
+.brand span{color:var(--red)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{background:none;border:0;padding:7px 11px;border-radius:8px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--leafbg);color:var(--leaf);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+button,input,select{font:inherit;color:inherit}
+h2{font-size:26px;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 18px}
+.btn{background:var(--red);color:var(--redtx);border:0;padding:10px 18px;border-radius:10px;font-weight:600;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 11px;font-size:13px;border-radius:8px}
+.btn.w{background:#fff;color:#8f2418}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:2px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.panel,.card2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card2{padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#b8301f,#e8832a);color:#fff;border-radius:22px;padding:42px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:0 0 12px;font-weight:800}
+.hero p{margin:0 0 20px;font-size:17px;opacity:.95}
+.hero .em{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:44px;text-align:center}
+.hero .em div{background:rgba(255,255,255,.18);border-radius:18px;padding:14px 0}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.steps3 .card2{margin:0;text-align:center}
+.steps3 b{display:block;font-size:30px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar input{flex:1;min-width:200px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s}
+.item:hover{transform:translateY(-3px)}
+.pic{height:96px;display:flex;align-items:center;justify-content:center;font-size:50px}
+.item .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{margin:0;font-size:16px}
+.item p{margin:0;color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}
+.price{font-weight:800}
+.line{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .n{flex:1}.line .e{font-size:28px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:14px 0 4px}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay label{display:flex;align-items:center;gap:6px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);cursor:pointer}
+.pay input{width:auto}
+.trk{display:flex;margin:14px 0 4px}
+.trk div{flex:1;text-align:center;font-size:12px;color:var(--mute);position:relative}
+.trk div:before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:var(--line)}
+.trk div:first-child:before{display:none}
+.trk div.d:before{background:var(--leaf)}
+.trk i{position:relative;display:flex;margin:0 auto 4px;width:36px;height:36px;border-radius:50%;background:var(--line);align-items:center;justify-content:center;font-style:normal;font-size:17px;filter:grayscale(1);opacity:.7}
+.trk div.d i{background:var(--leafbg);filter:none;opacity:1}
+.trk div.d{color:var(--ink);font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--leafbg);color:var(--leaf);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stats b{display:block;font-size:24px}.stats span{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs button{background:none;border:0;padding:8px 0;cursor:pointer;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--red);font-weight:600}
+.auth{max-width:390px;margin:20px auto}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:8px 0 0}
+.hint{background:var(--warn);color:var(--warntx);padding:9px 11px;border-radius:10px;font-size:13px;margin-top:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:540px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--mute);font-weight:400;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{text-align:center;color:var(--mute);padding:44px 0}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-width:380px;width:calc(100% - 32px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:20}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 28px}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:30px 22px}.hero .em{font-size:34px}.steps3,.stats{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><button class="brand" data-go="home">Chulo<span> Kitchen</span></button><nav id="nav"></nav></header>
+<main id="app"></main>
+<footer>Chulo Kitchen · online food ordering system · final project</footer>
+<dialog id="dlg"></dialog>
+<script>
+var KEY='chulo-kitchen-v1',ST=['Placed','Preparing','Out for delivery','Delivered'],IC=['📝','👨‍🍳','🛵','✅'];
+var S={view:'home',tab:'login',atab:'orders',q:'',cat:'All',user:null,cart:{},edit:null,err:'',pay:'Cash on delivery',
+users:[{name:'Admin',email:'admin@chulo.com',pass:'admin123',role:'admin'},{name:'Maya',email:'maya@mail.com',pass:'maya123',role:'customer'}],
+menu:[
+{id:1,name:'Chicken momo',e:'🥟',cat:'Snacks',price:220,desc:'Steamed dumplings with spicy tomato achar, 10 pieces.'},
+{id:2,name:'Veg chowmein',e:'🍜',cat:'Mains',price:180,desc:'Wok-tossed noodles with cabbage, carrot and spring onion.'},
+{id:3,name:'Dal bhat set',e:'🍛',cat:'Mains',price:320,desc:'Lentil soup, rice, seasonal curry, pickle and papad.'},
+{id:4,name:'Buff sekuwa',e:'🍢',cat:'Snacks',price:280,desc:'Charcoal-grilled marinated buffalo with onion salad.'},
+{id:5,name:'Paneer wrap',e:'🌯',cat:'Mains',price:210,desc:'Grilled paneer, mint chutney and crunchy slaw in a roti wrap.'},
+{id:6,name:'Masala chiya',e:'🍵',cat:'Drinks',price:60,desc:'Milk tea brewed with ginger, cardamom and clove.'},
+{id:7,name:'Mango lassi',e:'🥭',cat:'Drinks',price:120,desc:'Thick yogurt drink blended with ripe mango.'},
+{id:8,name:'Sel roti',e:'🍩',cat:'Dessert',price:90,desc:'Ring-shaped rice bread, crisp outside and soft inside.'}],
+orders:[],nid:9,oid:1001};
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv){['users','menu','orders','nid','oid','cart'].forEach(function(k){if(sv[k]!==undefined)S[k]=sv[k]});if(sv.me)S.user=S.users.filter(function(u){return u.email===sv.me})[0]||null}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({users:S.users,menu:S.menu,orders:S.orders,nid:S.nid,oid:S.oid,cart:S.cart,me:S.user&&S.user.email}))}catch(e){}}
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rs(n){return 'Rs '+n.toLocaleString()}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1800)}
+function go(v){S.view=v;S.err='';render();window.scrollTo(0,0)}
+function cartCount(){var c=0;for(var k in S.cart)c+=S.cart[k];return c}
+function cartTotal(){var t=0;S.menu.forEach(function(m){if(S.cart[m.id])t+=m.price*S.cart[m.id]});return t}
+function tint(id){return 'background:hsla('+((id*53)%360)+',70%,55%,.2)'}
+function nav(){
+var b=[['home','Home'],['menu','Menu'],['cart','Cart ('+cartCount()+')']];
+if(S.user&&S.user.role==='customer')b.push(['orders','My orders']);
+if(S.user&&S.user.role==='admin')b.push(['admin','Admin']);
+var h=b.map(function(x){return '<button class="'+(S.view===x[0]?'on':'')+'" data-go="'+x[0]+'">'+x[1]+'</button>'}).join('');
+h+=S.user?'<button data-act="logout">Log out ('+esc(S.user.name)+')</button>':'<button class="'+(S.view==='auth'?'on':'')+'" data-go="auth">Log in</button>';
+$('#nav').innerHTML=h}
+function card(m){return '<div class="item"><div class="pic" style="'+tint(m.id)+'">'+esc(m.e||'🍽️')+'</div><div class="b"><h3>'+esc(m.name)+'</h3><p>'+esc(m.desc.length>50?m.desc.slice(0,48)+'…':m.desc)+'</p><div class="row"><span class="price">'+rs(m.price)+'</span><span><button class="btn alt sm" data-info="'+m.id+'">Details</button> <button class="btn sm" data-add="'+m.id+'">Add</button></span></div></div></div>'}
+function vHome(){
+return '<div class="hero"><div><h1>Hot food, straight from the chulo.</h1><p>Momo, dal bhat, sekuwa and more, cooked fresh and at your door in about 35 minutes.</p><button class="btn w" data-go="menu">Order now</button> <button class="btn alt" style="color:#fff;border-color:rgba(255,255,255,.6)" data-go="'+(S.user?'orders':'auth')+'">'+(S.user?'Track my order':'Create account')+'</button></div><div class="em"><div>🥟</div><div>🍛</div><div>🍜</div><div>🥭</div></div></div>'+
+'<div class="steps3"><div class="card2"><b>🍽️</b><h3 style="margin:6px 0 2px">Pick</h3><span class="sub">Browse or search the menu.</span></div><div class="card2"><b>🛒</b><h3 style="margin:6px 0 2px">Order</h3><span class="sub">Add to cart and check out.</span></div><div class="card2"><b>🛵</b><h3 style="margin:6px 0 2px">Track</h3><span class="sub">Watch it go from kitchen to door.</span></div></div>'+
+'<div class="sec"><h2>Popular today</h2><button class="btn alt sm" data-go="menu">See full menu</button></div><div class="grid">'+S.menu.slice(0,4).map(card).join('')+'</div>'}
+function vAuth(){var reg=S.tab==='reg';
+return '<div class="panel auth"><div class="tabs"><button class="'+(!reg?'on':'')+'" data-tab="login">Log in</button><button class="'+(reg?'on':'')+'" data-tab="reg">Create account</button></div>'+
+(reg?'<label>Full name</label><input id="f-name" placeholder="Maya Gurung" autocomplete="name">':'')+
+'<label>Email</label><input id="f-email" type="email" placeholder="name@mail.com" autocomplete="email"><label>Password</label><input id="f-pass" type="password" placeholder="At least 6 characters" autocomplete="'+(reg?'new-password':'current-password')+'">'+
+'<p class="err">'+esc(S.err)+'</p><button class="btn" style="width:100%" data-act="'+(reg?'register':'login')+'">'+(reg?'Create account':'Log in')+'</button>'+
+'<div class="hint">Demo logins: maya@mail.com / maya123 (customer) or admin@chulo.com / admin123 (admin).</div></div>'}
+function vMenu(){
+var cats=['All'].concat(S.menu.map(function(m){return m.cat}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var q=S.q.toLowerCase();
+var list=S.menu.filter(function(m){return (S.cat==='All'||m.cat===S.cat)&&(m.name+' '+m.desc).toLowerCase().indexOf(q)>-1});
+return '<h2>Our menu</h2><p class="sub">Search by name, or pick a category.</p><div class="bar"><input id="q" type="search" placeholder="Search momo, chowmein, lassi" value="'+esc(S.q)+'" aria-label="Search food"></div>'+
+'<div class="bar">'+cats.map(function(c){return '<button class="chip '+(S.cat===c?'on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+(list.length?'<div class="grid">'+list.map(card).join('')+'</div>':'<div class="empty">No dishes match “'+esc(S.q)+'”. Try another word or clear the filter.</div>')}
+function vCart(){
+var ids=Object.keys(S.cart);
+if(!ids.length)return '<div class="empty"><div style="font-size:48px">🛒</div><h2>Your cart is empty</h2><p>Add a dish from the menu to start an order.</p><button class="btn" data-go="menu">Browse menu</button></div>';
+return '<h2>Your cart</h2><p class="sub">Check your items, then place the order.</p><div class="panel">'+
+S.menu.filter(function(m){return S.cart[m.id]}).map(function(m){return '<div class="line"><span class="e">'+esc(m.e||'🍽️')+'</span><span class="n">'+esc(m.name)+'<br><small style="color:var(--mute)">'+rs(m.price)+' each</small></span><span class="qty"><button data-dec="'+m.id+'" aria-label="Remove one">−</button>'+S.cart[m.id]+'<button data-add="'+m.id+'" aria-label="Add one">+</button></span><span class="price" style="min-width:72px;text-align:right">'+rs(m.price*S.cart[m.id])+'</span></div>'}).join('')+
+'<div class="total"><span>Total</span><span>'+rs(cartTotal())+'</span></div><small style="color:var(--mute)">Delivery is free in this demo.</small>'+
+'<label>Delivery address</label><input id="addr" placeholder="Jawalakhel, Lalitpur"><label>Note for the kitchen (optional)</label><input id="note" placeholder="Less spicy, please">'+
+'<label>Payment (demo, no real charge)</label><div class="pay">'+['Cash on delivery','eSewa','Khalti'].map(function(p){return '<label><input type="radio" name="pay" value="'+p+'"'+(S.pay===p?' checked':'')+'> '+p+'</label>'}).join('')+'</div>'+
+'<p class="err">'+esc(S.err)+'</p><button class="btn" data-act="place">Place order</button></div>'}
+function trk(o){var i=ST.indexOf(o.status);return '<div class="trk">'+ST.map(function(s,k){return '<div class="'+(k<=i?'d':'')+'"><i>'+IC[k]+'</i>'+s+'</div>'}).join('')+'</div>'}
+function vOrders(){
+var mine=S.orders.filter(function(o){return o.user===S.user.email});
+if(!mine.length)return '<div class="empty"><div style="font-size:48px">🥟</div><h2>No orders yet</h2><p>Place your first order to track it here.</p><button class="btn" data-go="menu">Browse menu</button></div>';
+return '<h2>My orders</h2><p class="sub">Status updates on its own as the kitchen works.</p>'+mine.slice().reverse().map(function(o){return '<div class="card2"><div class="row" style="margin:0"><b>Order #'+o.id+'</b><span class="badge">'+o.status+'</span></div><p style="margin:6px 0 0;color:var(--mute);font-size:13px">'+esc(o.lines)+' · '+rs(o.total)+' · '+esc(o.pay)+'</p>'+trk(o)+'</div>'}).join('')}
+function vAdmin(){
+var rev=0;S.orders.forEach(function(o){rev+=o.total});
+var t='<h2>Admin dashboard</h2><div class="stats"><div><b>'+S.orders.length+'</b><span>orders</span></div><div><b>'+rs(rev)+'</b><span>sales</span></div><div><b>'+S.menu.length+'</b><span>menu items</span></div></div>'+
+'<div class="tabs"><button class="'+(S.atab==='orders'?'on':'')+'" data-atab="orders">Customer orders</button><button class="'+(S.atab==='menu'?'on':'')+'" data-atab="menu">Menu items</button></div>';
+if(S.atab==='menu'){var e=S.edit||{name:'',e:'',cat:'Mains',price:'',desc:''};
+t+='<div class="card2"><b>'+(S.edit?'Update item':'Add item')+'</b><div class="two"><div><label>Name</label><input id="a-name" value="'+esc(e.name)+'"></div><div><label>Emoji</label><input id="a-e" value="'+esc(e.e||'')+'" placeholder="🍲"></div><div><label>Category</label><input id="a-cat" value="'+esc(e.cat)+'"></div><div><label>Price (Rs)</label><input id="a-price" type="number" min="1" value="'+esc(e.price)+'"></div></div><label>Description</label><input id="a-desc" value="'+esc(e.desc)+'"><p class="err">'+esc(S.err)+'</p><button class="btn" data-act="save">'+(S.edit?'Save changes':'Add item')+'</button> '+(S.edit?'<button class="btn alt" data-act="cancel">Cancel</button>':'')+'</div>'+
+'<div class="card2 scroll"><table><tr><th>Item</th><th>Category</th><th>Price</th><th></th></tr>'+S.menu.map(function(m){return '<tr><td>'+esc(m.e||'🍽️')+' '+esc(m.name)+'</td><td>'+esc(m.cat)+'</td><td>'+rs(m.price)+'</td><td style="text-align:right"><button class="btn alt sm" data-edit="'+m.id+'">Edit</button> <button class="btn alt sm" data-del="'+m.id+'">Delete</button></td></tr>'}).join('')+'</table></div>'}
+else t+=S.orders.length?'<div class="card2 scroll"><table><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>'+S.orders.slice().reverse().map(function(o){return '<tr><td>#'+o.id+'</td><td>'+esc(o.uname)+'<br><small style="color:var(--mute)">'+esc(o.addr)+'</small></td><td>'+esc(o.lines)+(o.note?'<br><small style="color:var(--mute)">Note: '+esc(o.note)+'</small>':'')+'</td><td>'+rs(o.total)+'</td><td><select data-st="'+o.id+'" aria-label="Order status">'+ST.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</table></div>':'<div class="empty">No orders yet. Log in as a customer, place one, and manage it here.</div>';
+return t}
+function render(){
+if(S.view==='orders'&&!S.user)S.view='auth';
+if(S.view==='admin'&&!(S.user&&S.user.role==='admin'))S.view='auth';
+var f={home:vHome,auth:vAuth,menu:vMenu,cart:vCart,orders:vOrders,admin:vAdmin}[S.view];
+var q=$('#q'),keep=q&&document.activeElement===q;
+$('#app').innerHTML=f();nav();save();
+if(keep){q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+function add(id){S.cart[id]=(S.cart[id]||0)+1;if(S.view==='cart')render();else{nav();save();toast('Added to cart')}}
+document.addEventListener('click',function(ev){
+var t=ev.target.closest('button');if(!t)return;var d=t.dataset;
+if(d.go)go(d.go);
+else if(d.tab){S.tab=d.tab;S.err='';render()}
+else if(d.atab){S.atab=d.atab;S.err='';render()}
+else if(d.cat){S.cat=d.cat;S.view='menu';render()}
+else if(d.add)add(+d.add);
+else if(d.dec){var i=+d.dec;S.cart[i]--;if(S.cart[i]<1)delete S.cart[i];render()}
+else if(d.info){var m=S.menu.filter(function(x){return x.id==+d.info})[0];var dl=$('#dlg');dl.innerHTML='<div class="pic" style="border-radius:14px;margin-bottom:12px;height:120px;font-size:64px;'+tint(m.id)+'">'+esc(m.e||'🍽️')+'</div><h2>'+esc(m.name)+'</h2><p class="sub">'+esc(m.cat)+' · '+rs(m.price)+'</p><p>'+esc(m.desc)+'</p><div class="row"><button class="btn alt" data-close="1">Close</button><button class="btn" data-add="'+m.id+'" data-close="1">Add to cart</button></div>';dl.showModal()}
+else if(d.edit){S.edit=S.menu.filter(function(x){return x.id==+d.edit})[0];S.err='';render();window.scrollTo(0,0)}
+else if(d.del){var x=S.menu.filter(function(y){return y.id==+d.del})[0];if(confirm('Delete “'+x.name+'” from the menu?')){S.menu=S.menu.filter(function(y){return y.id!=x.id});delete S.cart[x.id];if(S.edit&&S.edit.id===x.id)S.edit=null;render();toast('Item deleted')}}
+else if(d.act)act(d.act);
+if(d.close){var dl2=$('#dlg');if(dl2.open)dl2.close()}});
+document.addEventListener('input',function(ev){if(ev.target.id==='q'){S.q=ev.target.value;render()}});
+document.addEventListener('change',function(ev){var t=ev.target;
+if(t.name==='pay')S.pay=t.value;
+if(t.dataset.st){var o=S.orders.filter(function(o){return o.id==+t.dataset.st})[0];o.status=t.value;o.auto=false;save();toast('Order #'+o.id+' updated')}});
+function act(a){
+var v=function(i){var e=$(i);return e?e.value.trim():''};
+if(a==='login'){var u=S.users.filter(function(x){return x.email===v('#f-email').toLowerCase()&&x.pass===v('#f-pass')})[0];
+if(!u){S.err='Email or password doesn’t match. Check them and try again.';return render()}
+S.user=u;go(u.role==='admin'?'admin':'menu')}
+else if(a==='register'){var n=v('#f-name'),e=v('#f-email').toLowerCase(),p=v('#f-pass');
+if(!n||!/\S+@\S+\.\S+/.test(e)||p.length<6){S.err='Enter your name, a valid email, and a password of 6 or more characters.';return render()}
+if(S.users.some(function(x){return x.email===e})){S.err='That email already has an account. Log in instead.';return render()}
+S.user={name:n,email:e,pass:p,role:'customer'};S.users.push(S.user);toast('Account created, welcome '+n);go('menu')}
+else if(a==='logout'){S.user=null;S.cart={};go('home')}
+else if(a==='place'){if(!S.user){S.tab='login';toast('Log in to place your order');return go('auth')}
+var ad=v('#addr');if(!ad){S.err='Enter a delivery address.';return render()}
+var lines=S.menu.filter(function(m){return S.cart[m.id]}).map(function(m){return S.cart[m.id]+'× '+m.name}).join(', ');
+S.orders.push({id:S.oid++,user:S.user.email,uname:S.user.name,addr:ad,note:v('#note'),pay:S.pay,lines:lines,total:cartTotal(),status:'Placed',auto:true});S.cart={};toast('Order placed. The kitchen has it.');go('orders')}
+else if(a==='save'){var nm=v('#a-name'),pr=+v('#a-price'),ct=v('#a-cat')||'Mains',ds=v('#a-desc'),em=v('#a-e')||'🍽️';
+if(!nm||!(pr>0)){S.err='Enter a name and a price above zero.';return render()}
+if(S.edit){S.edit.name=nm;S.edit.price=pr;S.edit.cat=ct;S.edit.desc=ds;S.edit.e=em;S.edit=null;toast('Item updated')}
+else{S.menu.push({id:S.nid++,name:nm,e:em,price:pr,cat:ct,desc:ds});toast('Item added')}
+S.err='';render()}
+else if(a==='cancel'){S.edit=null;S.err='';render()}}
+setInterval(function(){var ch=false;S.orders.forEach(function(o){if(o.auto&&o.status!=='Delivered'){o.status=ST[ST.indexOf(o.status)+1];ch=true}});
+if(ch){save();if(S.view==='orders'||(S.view==='admin'&&S.atab==='orders'))render()}},15000);
+render();
+</script>
+</body>
+</html>
